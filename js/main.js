@@ -223,3 +223,13 @@
     else if (e.key === "ArrowRight") step(1);
   });
 })();
+
+/* ---------- afbeeldingen via data-URI (werkt ook als platte-tekst push) ---------- */
+(function () {
+  "use strict";
+  if (!window.HYPNO_IMAGES) return;
+  document.querySelectorAll("main img").forEach(function (img) {
+    var key = img.getAttribute("src");
+    if (key && window.HYPNO_IMAGES[key]) img.src = window.HYPNO_IMAGES[key];
+  });
+})();
